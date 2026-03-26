@@ -17,7 +17,9 @@ const initStoryScroll = () => {
     ScrollTrigger.config({ ignoreMobileResize: true });
   }
 
-  document.querySelectorAll("[data-story-section]").forEach((section) => {
+  const sections = document.querySelectorAll("[data-story-section]");
+
+  const buildTimeline = (section, endValue) => {
     const title = section.querySelector(".story-title");
     const image = section.querySelector(".story-image img");
     const overlay = section.querySelector(".story-overlay");
@@ -37,7 +39,7 @@ const initStoryScroll = () => {
       scrollTrigger: {
         trigger: section,
         start: "top top",
-        end: "+=200%",
+        end: endValue,
         scrub: true,
         pin: true,
         anticipatePin: 1,
@@ -61,6 +63,23 @@ const initStoryScroll = () => {
     if (image) {
       timeline.to(image, { opacity: 0.05, duration: 1.2, ease: "none" }, "<");
     }
+  };
+
+  const mm = gsap.matchMedia();
+  mm.add("(max-width: 900px)", () => {
+    sections.forEach((section) => {
+      const title = section.querySelector(".story-title");
+      const steps = section.querySelectorAll(".story-step");
+      const image = section.querySelector(".story-image img");
+      const overlay = section.querySelector(".story-overlay");
+      if (title) gsap.set(title, { opacity: 1, y: 0 });
+      if (steps.length) gsap.set(steps, { opacity: 1, y: 0 });
+      if (image) gsap.set(image, { opacity: 1, scale: 1 });
+      if (overlay) gsap.set(overlay, { opacity: 0.35 });
+    });
+  });
+  mm.add("(min-width: 901px)", () => {
+    sections.forEach((section) => buildTimeline(section, "+=200%"));
   });
 
   if (window.ScrollTrigger) {
