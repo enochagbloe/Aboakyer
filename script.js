@@ -57,12 +57,7 @@ const initStoryScroll = () => {
       .to({}, { duration: 0.25 })
       .to(steps, { opacity: 1, y: 0, stagger: 0.2, duration: 0.6, ease: "none" }, "+=0.05");
 
-    if (overlay) {
-      timeline.to(overlay, { opacity: 1, duration: 1.2, ease: "none" });
-    }
-    if (image) {
-      timeline.to(image, { opacity: 0.05, duration: 1.2, ease: "none" }, "<");
-    }
+    // Keep background static after fade-in; no fade-out.
   };
 
   const mm = gsap.matchMedia();
